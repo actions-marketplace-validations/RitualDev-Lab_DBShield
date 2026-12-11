@@ -1,8 +1,8 @@
 {
   "name": "@ritualdev-lab/dbshield",
-  "version": "0.2.1",
+  "version": "0.2.3",
   "mcpName": "io.github.RitualDev-Lab/dbshield",
-  "description": "Safety-first Database Guardrail & Sandboxing MCP Server for AI Coding Agents (Cursor, Claude Desktop, Antigravity). Protects databases from unconstrained mutations, drops, locks, and PII leaks.",
+  "description": "SQL guardrail & shadow-DB MCP proxy blocking destructive AI-agent queries (Postgres, MySQL, SQLite).",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -15,6 +15,8 @@
     "dist",
     "README.md",
     "LICENSE",
+    "SECURITY.md",
+    "CHANGELOG.md",
     "SKILL.md",
     "action.yml",
     "assets/logo.png",
@@ -34,7 +36,8 @@
     "start": "node dist/cli.js",
     "test": "tsx --test",
     "benchmark": "python benchmarks/proxy_overhead_benchmark.py",
-    "prepublishOnly": "npm run build && npm test && npm pack --dry-run",
+    "verify:release": "node scripts/verify-release-metadata.mjs",
+    "verify:pack": "npm run verify:release && npm run build && npm test && npm pack --dry-run",
     "lint": "biome check .",
     "format": "biome format --write .",
     "check": "biome check ."
@@ -42,17 +45,15 @@
   "keywords": [
     "ai-agent-security",
     "mcp-server",
-    "sandbox",
-    "developer-tools",
-    "cursor-ide",
-    "windsurf-ai",
-    "llm-security",
-    "database-security",
     "sql-guardrail",
+    "database-security",
     "wire-proxy",
     "postgres",
     "sqlite",
-    "mysql"
+    "mysql",
+    "cursor-ide",
+    "windsurf",
+    "pii-masking"
   ],
   "author": "RitualDev Lab",
   "license": "MIT",
@@ -72,10 +73,10 @@
   },
   "devDependencies": {
     "@biomejs/biome": "1.9.4",
-    "@types/node": "22.20.5",
+    "@types/node": "26.6.11",
     "@types/pg": "^8.23.1",
     "tsx": "4.23.15",
-    "typescript": "5.9.3"
+    "typescript": "7.0.2"
   },
   "pnpm": {
     "onlyBuiltDependencies": ["@biomejs/biome", "esbuild"],
